@@ -9,6 +9,10 @@ export default defineConfig({
       reporter: ["text", "html"],
       thresholds: { lines: 90, branches: 85 },
     },
-    projects: [{ extends: true, test: { name: "unit", include: ["test/*.test.ts"] } }],
+    projects: [
+      { extends: true, test: { name: "unit", include: ["test/*.test.ts"] } },
+      // The packed package, once `pnpm build` has built it.
+      { extends: true, test: { name: "package", include: ["test/package/*.test.ts"] } },
+    ],
   },
 });

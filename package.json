@@ -22,8 +22,7 @@
     "dist",
     "README.md",
     "CHANGELOG.md",
-    "LICENSE",
-    "PROVENANCE.md"
+    "LICENSE"
   ],
   "sideEffects": false,
   "scripts": {
@@ -34,7 +33,7 @@
     "format:check": "biome format",
     "test": "vitest run --project unit",
     "test:coverage": "vitest run --project unit --coverage",
-    "check:pack": "publint && attw --pack . --profile node16",
+    "check:pack": "publint && attw --pack . --profile node16 && vitest run --project package",
     "check": "pnpm run format:check && pnpm run typecheck && pnpm run lint && pnpm run test:coverage"
   },
   "keywords": [
